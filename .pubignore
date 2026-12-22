@@ -1,0 +1,20 @@
+# This file replaces .gitignore when publishing, so build output is listed too.
+benchmark/
+build/
+doc/
+tool/
+/example/*
+!/example/README.md
+.dart_tool/
+.idea/
+.DS_Store
+*.iml
+pubspec.lock
+
+# The README loads these from the repository, which keeps the download small.
+screenshots/bars.gif
+screenshots/benchmark.png
+screenshots/line.gif
+screenshots/million.gif
+screenshots/ranking.gif
+screenshots/s_curve.gif

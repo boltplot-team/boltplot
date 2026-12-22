@@ -1,0 +1,37 @@
+name: boltplot
+description: Fast, interactive charts drawn on the canvas. Lines, areas, bars, S-curves, donuts, gauges and sparklines, with zoom, tooltips and a million points.
+version: 0.1.0
+repository: https://github.com/boltplot-team/boltplot
+issue_tracker: https://github.com/boltplot-team/boltplot/issues
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+topics:
+  - chart
+  - charts
+  - graph
+  - data-visualization
+  - dashboard
+
+screenshots:
+  - description: A dashboard with every chart type, reacting to the pointer.
+    path: screenshots/hero.gif
+  - description: Donut, half and pie. Hovering lifts a slice, and new values glide into place.
+    path: screenshots/donut.gif
+  - description: Progress ring, arc with a target, and a half gauge with warning levels.
+    path: screenshots/gauge.gif
+  - description: Sparklines for cards, tables and lists, updating live.
+    path: screenshots/sparkline.gif
+  - description: The light and dark themes, and one with custom colors.
+    path: screenshots/themes.png
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
