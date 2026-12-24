@@ -557,23 +557,23 @@ void main() {
           for (final MapEntry(key: name, value: (charts, backdrop)) in looks.entries)
             Expanded(
               child: Theme(
-                data: ThemeData(
-                  brightness: name == 'Dark' ? Brightness.dark : Brightness.light,
-                  fontFamily: 'Roboto',
-                  extensions: [charts],
-                ),
-                child: ColoredBox(
+                data: ThemeData(brightness: name == 'Dark' ? Brightness.dark : Brightness.light, fontFamily: 'Roboto'),
+                child: Material(
                   color: backdrop,
                   child: Padding(
                     padding: const EdgeInsets.all(18),
-                    child: Panel(
-                      title: name,
-                      child: LineChart(
-                        series: [
-                          for (final MapEntry(:key, :value) in sales.channels.entries) LineSeries(value, label: key),
-                        ],
-                        variant: name == 'Dark' ? LineVariant.stacked : LineVariant.area,
-                        animationDuration: Duration.zero,
+                    child: BoltTheme(
+                      light: charts,
+                      dark: charts,
+                      child: Panel(
+                        title: name,
+                        child: LineChart(
+                          series: [
+                            for (final MapEntry(:key, :value) in sales.channels.entries) LineSeries(value, label: key),
+                          ],
+                          variant: name == 'Dark' ? LineVariant.stacked : LineVariant.area,
+                          animationDuration: Duration.zero,
+                        ),
                       ),
                     ),
                   ),

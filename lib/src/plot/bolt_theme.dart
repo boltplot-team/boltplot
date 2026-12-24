@@ -1,14 +1,37 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+
+/// Sets the look of all charts below it.
+///
+/// ```dart
+/// BoltTheme(
+///   light: BoltThemeData.light.copyWith(palette: brandColors),
+///   child: const MyApp(),
+/// )
+/// ```
+///
+/// Each chart takes [light] or [dark], whichever suits the text around it.
+class BoltTheme extends InheritedTheme {
+  /// Creates a theme for the charts in [child].
+  const BoltTheme({super.key, this.light = BoltThemeData.light, this.dark = BoltThemeData.dark, required super.child});
+
+  /// Used on light backgrounds.
+  final BoltThemeData light;
+
+  /// Used on dark backgrounds.
+  final BoltThemeData dark;
+
+  @override
+  Widget wrap(BuildContext context, Widget child) => BoltTheme(light: light, dark: dark, child: child);
+
+  @override
+  bool updateShouldNotify(BoltTheme oldWidget) => light != oldWidget.light || dark != oldWidget.dark;
+}
 
 /// Colors and text sizes shared by all charts.
 ///
-/// Add it to your app theme, or pass it to one chart:
-///
-/// ```dart
-/// ThemeData(extensions: [BoltThemeData.light.copyWith(palette: brandColors)])
-/// ```
+/// Set it for the whole app with a [BoltTheme], or pass it to one chart.
 @immutable
-class BoltThemeData extends ThemeExtension<BoltThemeData> {
+class BoltThemeData {
   /// Creates a theme.
   const BoltThemeData({
     required this.surface,
@@ -113,14 +136,27 @@ class BoltThemeData extends ThemeExtension<BoltThemeData> {
     tooltipBorder: Color(0xFF3D3D3D),
   );
 
-  /// The theme from the app's [ThemeData.extensions], or the default for its brightness.
+  /// The theme from the closest [BoltTheme], or the default one.
+  ///
+  /// Light or dark follows the color of the text around the chart. That works with Material, Cupertino and any
+  /// other design system.
   static BoltThemeData of(BuildContext context) {
-    final theme = Theme.of(context);
-    final base = theme.extension<BoltThemeData>() ?? (theme.brightness == Brightness.dark ? dark : light);
-    return base.fontFamily == null ? base.copyWith(fontFamily: theme.textTheme.bodySmall?.fontFamily) : base;
+    final style = DefaultTextStyle.of(context).style;
+    // Material apps underline text twice where no text style is set.
+    final text = style.decorationStyle == TextDecorationStyle.double ? null : style;
+    final ink = text?.color ?? context.dependOnInheritedWidgetOfExactType<IconTheme>()?.data.color;
+    final isDark = ink == null
+        ? MediaQuery.platformBrightnessOf(context) == Brightness.dark
+        : ink.computeLuminance() > _readableOnDark;
+    final theme = context.dependOnInheritedWidgetOfExactType<BoltTheme>();
+    final data = isDark ? theme?.dark ?? dark : theme?.light ?? light;
+    return data.fontFamily == null ? data.copyWith(fontFamily: text?.fontFamily) : data;
   }
 
-  @override
+  /// Text brighter than this has more contrast on black than on white.
+  static const _readableOnDark = 0.18;
+
+  /// A copy with some values replaced.
   BoltThemeData copyWith({
     Color? surface,
     Color? grid,
@@ -152,32 +188,6 @@ class BoltThemeData extends ThemeExtension<BoltThemeData> {
     tooltipSize: tooltipSize ?? this.tooltipSize,
     lineWidth: lineWidth ?? this.lineWidth,
   );
-
-  @override
-  BoltThemeData lerp(BoltThemeData? other, double t) {
-    if (other == null) return this;
-    Color mix(Color a, Color b) => Color.lerp(a, b, t)!;
-    double mixSize(double a, double b) => a + (b - a) * t;
-    final far = t < 0.5 ? this : other;
-    return BoltThemeData(
-      surface: mix(surface, other.surface),
-      grid: mix(grid, other.grid),
-      axis: mix(axis, other.axis),
-      text: mix(text, other.text),
-      mutedText: mix(mutedText, other.mutedText),
-      palette: palette.length == other.palette.length
-          ? [for (var i = 0; i < palette.length; i++) mix(palette[i], other.palette[i])]
-          : far.palette,
-      positive: mix(positive, other.positive),
-      negative: mix(negative, other.negative),
-      tooltipBackground: mix(tooltipBackground, other.tooltipBackground),
-      tooltipBorder: mix(tooltipBorder, other.tooltipBorder),
-      fontFamily: far.fontFamily,
-      labelSize: mixSize(labelSize, other.labelSize),
-      tooltipSize: mixSize(tooltipSize, other.tooltipSize),
-      lineWidth: mixSize(lineWidth, other.lineWidth),
-    );
-  }
 
   List<Object?> get _props => [
     surface, grid, axis, text, mutedText, positive, negative, tooltipBackground, tooltipBorder, fontFamily, //

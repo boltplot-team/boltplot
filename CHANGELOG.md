@@ -1,3 +1,18 @@
+## 0.2.0
+
+- Works with every design system. The package no longer uses `package:flutter/material.dart`, which newer Flutter versions deprecate.
+- Fixed: charts stayed light in dark apps that use `material_ui` or Cupertino.
+- **Breaking:** set chart colors with the new `BoltTheme` widget instead of `ThemeData.extensions`:
+
+  ```dart
+  // Before
+  ThemeData(extensions: [myChartTheme])
+  // After
+  BoltTheme(light: myChartTheme, dark: myDarkChartTheme, child: const MyApp())
+  ```
+
+- **Breaking:** removed `BoltThemeData.lerp`.
+
 ## 0.1.0
 
 - `SCurveChart` with line, area, variance, combo and envelope variants.

@@ -221,18 +221,19 @@ controller.reset();
 
 ![Charts in the light theme, the dark theme and custom colors](screenshots/themes.png)
 
-Set your colors once for the whole app, or pass `theme:` to one chart. Light and dark defaults are included.
+Set your colors once for the whole app with a `BoltTheme`, or pass `theme:` to one chart.
 
 ```dart
-ThemeData(
-  extensions: [
-    BoltThemeData.light.copyWith(
-      surface: const Color(0xFFFBF7F0),
-      palette: const [Color(0xFF5B3FD6), Color(0xFFD9480F), Color(0xFF0B8F7A)],
-    ),
-  ],
+BoltTheme(
+  light: BoltThemeData.light.copyWith(
+    surface: const Color(0xFFFBF7F0),
+    palette: const [Color(0xFF5B3FD6), Color(0xFFD9480F), Color(0xFF0B8F7A)],
+  ),
+  child: const MyApp(),
 )
 ```
+
+Charts turn light or dark with the text around them, so they fit Material, Cupertino or your own design system without any setup.
 
 Every line, axis and tooltip can be changed on its own:
 

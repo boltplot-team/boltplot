@@ -47,17 +47,16 @@ class Recorder {
       MaterialApp(
         debugShowCheckedModeBanner: false,
         themeAnimationDuration: Duration.zero,
-        theme: ThemeData(
-          brightness: dark ? Brightness.dark : Brightness.light,
-          fontFamily: 'Roboto',
-          extensions: [charts],
-        ),
+        theme: ThemeData(brightness: dark ? Brightness.dark : Brightness.light, fontFamily: 'Roboto'),
         home: RepaintBoundary(
           key: _key,
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Material(type: MaterialType.transparency, child: child),
+              Material(
+                type: MaterialType.transparency,
+                child: BoltTheme(light: charts, dark: charts, child: child),
+              ),
               IgnorePointer(child: CustomPaint(painter: _PointerPainter(_pointer))),
             ],
           ),

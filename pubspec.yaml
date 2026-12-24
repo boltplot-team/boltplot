@@ -1,6 +1,6 @@
 name: boltplot
 description: Fast, interactive charts drawn on the canvas. Lines, areas, bars, S-curves, donuts, gauges and sparklines, with zoom, tooltips and a million points.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/boltplot-team/boltplot
 issue_tracker: https://github.com/boltplot-team/boltplot/issues
 
