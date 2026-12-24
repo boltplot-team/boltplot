@@ -1,3 +1,7 @@
+## 0.2.1
+
+- Fixed: the package did not compile on Flutter 3.32, the lowest version it supports.
+
 ## 0.2.0
 
 - Works with every design system. The package no longer uses `package:flutter/material.dart`, which newer Flutter versions deprecate.

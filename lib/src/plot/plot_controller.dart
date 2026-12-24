@@ -74,17 +74,18 @@ class PlotController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Called by a chart to report the range of its data and half the width of a column.
-  @internal
-  void attach(Object chart, double min, double max, [double padding = 0]) => _extents[chart] = (min, max, padding);
-
-  /// Called by a chart that no longer uses this controller.
-  @internal
-  void detach(Object chart) => _extents.remove(chart);
-
   @override
   void dispose() {
     cursor.dispose();
     super.dispose();
   }
+}
+
+/// Connects charts to a controller. Not part of the public API.
+extension PlotAttachment on PlotController {
+  /// Reports the range of a chart's data and half the width of a column.
+  void attach(Object chart, double min, double max, [double padding = 0]) => _extents[chart] = (min, max, padding);
+
+  /// Forgets a chart that no longer uses this controller.
+  void detach(Object chart) => _extents.remove(chart);
 }

@@ -1,3 +1,5 @@
+import 'dart:ui' as ui show Brightness;
+
 import 'package:flutter/widgets.dart';
 
 /// Sets the look of all charts below it.
@@ -146,7 +148,7 @@ class BoltThemeData {
     final text = style.decorationStyle == TextDecorationStyle.double ? null : style;
     final ink = text?.color ?? context.dependOnInheritedWidgetOfExactType<IconTheme>()?.data.color;
     final isDark = ink == null
-        ? MediaQuery.platformBrightnessOf(context) == Brightness.dark
+        ? MediaQuery.platformBrightnessOf(context) == ui.Brightness.dark
         : ink.computeLuminance() > _readableOnDark;
     final theme = context.dependOnInheritedWidgetOfExactType<BoltTheme>();
     final data = isDark ? theme?.dark ?? dark : theme?.light ?? light;

@@ -33,7 +33,7 @@ export 'src/plot/bolt_theme.dart';
 export 'src/plot/cartesian_plot.dart' show CartesianPlot, PlotTooltipBuilder;
 export 'src/plot/label_cache.dart' show LabelCache, LabelKind;
 export 'src/plot/layers.dart';
-export 'src/plot/plot_controller.dart';
+export 'src/plot/plot_controller.dart' hide PlotAttachment;
 export 'src/plot/plot_frame.dart';
 export 'src/plot/plot_layer.dart';
 export 'src/plot/plot_legend.dart' hide LegendFrame, LegendToggles;
