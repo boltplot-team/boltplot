@@ -5,6 +5,7 @@ on:
     branches: ['**']
   pull_request:
   workflow_dispatch:
+  workflow_call:
   schedule:
     # Mondays, so a new Flutter version is noticed within a week.
     - cron: '23 5 * * 1'

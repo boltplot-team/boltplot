@@ -1,0 +1,22 @@
+name: publish
+
+# Pushing a tag like v1.2.3 publishes that version to pub.dev, after an approval on GitHub.
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+' # On pub.dev: v{{version}}
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
+  publish:
+    needs: tests
+    permissions:
+      id-token: write # Proves to pub.dev that this repository is publishing.
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      environment: pub.dev
