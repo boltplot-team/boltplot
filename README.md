@@ -4,6 +4,7 @@
 
 [![pub package](https://img.shields.io/pub/v/boltplot.svg)](https://pub.dev/packages/boltplot)
 [![pub points](https://img.shields.io/pub/points/boltplot)](https://pub.dev/packages/boltplot/score)
+[![tests](https://github.com/boltplot-team/boltplot/actions/workflows/tests.yml/badge.svg)](https://github.com/boltplot-team/boltplot/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-257DE0.svg)](LICENSE)
 
 ![A dark dashboard with every boltplot chart type, reacting to the pointer](screenshots/hero.gif)

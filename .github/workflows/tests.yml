@@ -1,0 +1,53 @@
+name: tests
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Mondays, so a new Flutter version is noticed within a week.
+    - cron: '23 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Flutter ${{ matrix.flutter == 'any' && 'stable' || matrix.flutter }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The lowest version in pubspec.yaml, and the newest stable one.
+        flutter: ['3.32.0', any]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ matrix.flutter }}
+          cache: true
+      - run: flutter pub get
+      - run: dart analyze --fatal-infos lib
+      - run: dart analyze test tool
+      - run: flutter test
+
+  score:
+    name: pub.dev score
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          cache: true
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed lib test tool
+      - name: Install the image tools used for scoring
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+      - name: Score the package the way pub.dev does
+        run: |
+          flutter pub publish --to-archive="$RUNNER_TEMP/boltplot.tar.gz"
+          mkdir "$RUNNER_TEMP/boltplot"
+          tar -xzf "$RUNNER_TEMP/boltplot.tar.gz" -C "$RUNNER_TEMP/boltplot"
+          dart pub global activate pana
+          dart pub global run pana --flutter-sdk "$FLUTTER_ROOT" --exit-code-threshold 0 "$RUNNER_TEMP/boltplot"
